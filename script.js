@@ -26,4 +26,45 @@ function updateIngredients(){
     if  (servingsInput){
         servingsInput.addEventListener("input", updateIngredients);
     }
+// RECIPE CATEGORY FILTER
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const recipeCards = document.querySelectorAll(".recipe-card");
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const selectedCategory = button.dataset.filter;
+
+            // Update active button
+            filterButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            // Show matching recipes
+            recipeCards.forEach(function (card) {
+
+                const category = card.dataset.category;
+
+                if (
+                    selectedCategory === "all" ||
+                    category === selectedCategory
+                ) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+
+    });
+
     
+});    
