@@ -8,19 +8,19 @@ function updateIngredients(){
     }
 
     const newServings=Number(servingsInput.value);
-    if (newServings <1   Number.isNaN(newServings)){
+    if (newServings < 1 || Number.isNaN(newServings)) {
         return;
     }
  
     const ratio=newServings / baseServings;
 
-    quantityCells.forEach(cell)=>{
+    quantityCells.forEach((cell) => {
         const baseQty= Number(cell.dataset.base);
-        const updateQty=baseQty*ratio;
+        const updatedQty=baseQty*ratio;
         cell.textContent=Number.isInteger(updatedQty)
         ? updatedQty
         : updatedQty.toFixed(1);
-      };
+    });
     }
 
     if  (servingsInput){
